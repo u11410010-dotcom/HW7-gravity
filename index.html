@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌍 相對重力測勘實驗 × 心得筆記｜地表之重</title>
+<style>
+  :root{
+    --bg:#eef3fa;
+    --ink:#16213a;
+    --muted:#64748b;
+    --card:#ffffff;
+    --a:#f59e0b;
+    --b:#ef4444;
+    --c:#2563eb;
+    --ok:#16a34a;
+    --bad:#dc2626;
+    --line:#e2e8f0;
+    --radius:20px;
+    --shadow:0 8px 24px rgba(15,23,42,.09);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+    background:
+      radial-gradient(1200px 600px at 10% -10%, #ffe9c9 0%, transparent 55%),
+      radial-gradient(1000px 500px at 100% 0%, #d9e8ff 0%, transparent 50%),
+      var(--bg);
+    color:var(--ink);
+    min-height:100vh;
+    padding-bottom:60px;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+  section{scroll-margin-top:90px}
+
+  /* ---------- Header ---------- */
+  header{
+    background:linear-gradient(135deg,#2563eb 0%,#7c3aed 55%,#db2777 100%);
+    color:#fff;padding:30px 0 22px;box-shadow:0 6px 22px rgba(37,99,235,.28);
+  }
+  header .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+  header h1{margin:0 0 8px;font-size:clamp(22px,3.6vw,32px);letter-spacing:.5px}
+  header p{margin:0;opacity:.92;font-size:15px}
+  .badge-row{margin-top:12px}
+  .badge{
+    display:inline-block;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);
+    padding:2px 10px;border-radius:999px;font-size:12px;margin-right:6px;
+  }
+
+  /* ---------- Top sub nav ---------- */
+  .topnav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    box-shadow:0 4px 16px rgba(15,23,42,.06);
+  }
+  .topnav .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;align-items:center}
+  .topnav a{
+    text-decoration:none;color:var(--ink);font-size:13.5px;font-weight:600;
+    padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;
+    transition:.15s;
+  }
+  .topnav a:hover{border-color:#93c5fd;background:#eff6ff;color:#1d4ed8}
+
+  /* ---------- Hero ---------- */
+  .hero{text-align:center;padding:56px 0 26px}
+  .kicker{
+    display:inline-block;background:#fff;color:#2563eb;border:1px solid #bfdbfe;
+    font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;margin-bottom:16px;
+  }
+  .hero h2{margin:0 auto 14px;max-width:780px;font-size:clamp(28px,5vw,44px);line-height:1.3;letter-spacing:.5px}
+  .hero .lead{max-width:780px;margin:0 auto 26px;font-size:17px;line-height:1.95;color:#334155}
+  .hero-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:880px;margin:0 auto}
+
+  .dcard{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 18px;text-align:center}
+  .dcard .emoji{font-size:40px}
+  .dcard h3{margin:8px 0 6px;font-size:18px}
+  .dcard p{margin:0;font-size:14px;line-height:1.8;color:#475569}
+
+  /* ---------- Sections ---------- */
+  section{padding:44px 0 8px}
+  .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .sec-ico{font-size:34px}
+  .sec-head h2{margin:0;font-size:clamp(22px,3.4vw,30px);letter-spacing:.3px}
+  .lead{max-width:880px;font-size:16px;line-height:1.95;color:#334155}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+  .card .emoji{font-size:34px}
+  .card h3{margin:10px 0 8px;font-size:18px}
+  .card p{margin:0;font-size:14.5px;line-height:1.9;color:#475569}
+  .card .formula{
+    display:inline-block;margin-top:12px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;
+    border-radius:10px;padding:8px 12px;font-family:Consolas,"Courier New",monospace;font-size:14px;font-weight:700;
+  }
+
+  /* ---------- Lab image ---------- */
+  .lab-img{
+    width:100%;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line);
+    display:block;margin:0 auto 24px;background:#fff;
+  }
+
+  /* ---------- Timeline (修正流程) ---------- */
+  .timeline{position:relative;max-width:860px;margin:8px auto 0;padding-left:28px}
+  .timeline::before{content:'';position:absolute;left:9px;top:8px;bottom:8px;width:3px;background:linear-gradient(#2563eb,#7c3aed,#db2777);border-radius:3px}
+  .timeline ol{list-style:none;margin:0;padding:0;position:relative}
+  .timeline li{position:relative;padding:0 0 24px}
+  .timeline li::before{
+    content:'';position:absolute;left:-28px;top:4px;width:15px;height:15px;border-radius:50%;
+    background:#7c3aed;box-shadow:0 0 0 5px #ede9fe;
+  }
+  .timeline h3{margin:0 0 6px;font-size:17px}
+  .timeline p{margin:0;font-size:14.5px;line-height:1.85;color:#475569}
+
+  /* ---------- Calculator ---------- */
+  .calc{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+  .calc h3{margin:0 0 6px;font-size:20px}
+  .calc .sub{font-size:14px;color:var(--muted);margin:0 0 18px;line-height:1.8}
+  form.calc-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;align-items:end}
+  .field label{display:block;font-size:13px;font-weight:700;color:#334155;margin-bottom:6px}
+  .field input{
+    width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;
+    font-family:inherit;color:var(--ink);background:#fbfdff;
+  }
+  .field input:focus{outline:none;border-color:#2563eb;background:#fff}
+  .btn{
+    background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border:0;border-radius:12px;
+    padding:12px 22px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;
+    box-shadow:0 5px 14px rgba(37,99,235,.3);
+  }
+  .btn:hover{filter:brightness(1.08)}
+  .calc-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:20px}
+  .out{background:#f8fafc;border:2px dashed #cbd5e1;border-radius:14px;padding:14px;text-align:center}
+  .out .v{font-size:25px;font-weight:800;color:#2563eb}
+  .out .k{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:3px}
+
+  /* ---------- Chips ---------- */
+  .chip-row{display:flex;gap:10px;flex-wrap:wrap}
+  .chip{
+    border:2px solid var(--line);background:#fff;font-family:inherit;font-size:14px;font-weight:600;
+    padding:8px 14px;border-radius:999px;cursor:pointer;color:var(--muted);transition:.16s;
+  }
+  .chip:hover{border-color:#94a3b8}
+  .chip.active{color:#fff;border-color:transparent}
+  .chip.active[data-g="ALL"]{background:linear-gradient(135deg,#334155,#0f172a)}
+  .chip.active[data-g="A"]{background:var(--a)}
+  .chip.active[data-g="B"]{background:var(--b)}
+  .chip.active[data-g="C"]{background:var(--c)}
+
+  /* ---------- Tips ---------- */
+  .tips{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px}
+  .tips h2{font-size:17px;margin:0 0 10px;color:#2563eb}
+  .tips ul{margin:0;padding-left:20px;font-size:14px;line-height:2;color:#334155}
+
+  /* ---------- Quote ---------- */
+  .quote{
+    background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:2px solid #c7d2fe;border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px;text-align:center;
+  }
+  .quote p{margin:0 auto;max-width:720px;font-size:19px;font-weight:700;line-height:1.9}
+  .quote cite{display:block;margin-top:12px;font-size:13px;color:var(--muted);font-style:normal;font-weight:600}
+
+  /* ---------- Footer ---------- */
+  footer{background:linear-gradient(135deg,#0f172a,#1e293b);color:#cbd5e1;margin-top:60px;padding:34px 0 40px;text-align:center}
+  footer h3{color:#fff;margin:0 0 8px;font-size:19px}
+  footer p{margin:0;font-size:13.5px;line-height:1.9}
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.revealed{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+
+  @media(max-width:560px){
+    .timeline{padding-left:22px}
+    .timeline li::before{left:-22px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>🌍 相對重力測勘實驗 × 心得筆記</h1>
+    <p>丈量地表之間的微小重力差，反向推測地底岩層的密度分布與地質構造</p>
+    <div class="badge-row">
+      <span class="badge">Δg 重力差</span>
+      <span class="badge">密度分布</span>
+      <span class="badge">地質構造</span>
+    </div>
+  </div>
+</header>
+
+<nav class="topnav">
+  <div class="wrap">
+    <a href="#concept">🧭 理論</a>
+    <a href="#datum">🔄 原點與修正</a>
+    <a href="#equip">🛠 設備</a>
+    <a href="#heart">📝 心得</a>
+    <a href="#future">🗺 結論</a>
+  </div>
+</nav>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <section id="top" class="hero">
+    <div class="wrap">
+      <span class="kicker">🧭 大學地質科學 · 實驗筆記</span>
+      <h2>在兩個測點之間，丈量微小的「地」。</h2>
+      <p class="lead">
+        相對重力測量（Relative Gravity Survey）量測的不是「g 是多少」，而是兩個測站之間的
+        重力加速度差值 Δg = g₂ − g₁。儀器解析度高達微克力級（μGal），能探測到地下岩層密度
+        分布與厚度變化的訊號；藉由修正後的 Δg，推估地底的岩石密度，進而理解它的地質構造。
+      </p>
+      <div class="hero-cards">
+        <div class="dcard reveal">
+          <div class="emoji">⚖️</div>
+          <h3>g₀ ≈ 9.80665 m/s²</h3>
+          <p>地表重力加速度的國際標準值</p>
+        </div>
+        <div class="dcard reveal">
+          <div class="emoji">📏</div>
+          <h3>Δg = g₂ − g₁</h3>
+          <p>相對重力差值，單位是 μGal（微克力，1 μGal = 10⁻⁸ m/s²）</p>
+        </div>
+        <div class="dcard reveal">
+          <div class="emoji">🪨</div>
+          <h3>Δg 大 ⇔ 密度大</h3>
+          <p>地下密度較高的岩層（如岩礦），會「拉」得比較重</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= THEORY ================= -->
+  <section id="concept">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-ico">🧭</span>
+        <h2>理論基礎：重力與密度</h2>
+      </div>
+      <p class="lead reveal">
+        根據萬有引力定律，g = GM/r²；密度 ρ 越高的物質，質量越大，對外界引力就越強。
+        地殼不同深處的岩層密度差異很大，藉由量測表層的微小引力差，就能「看」進去地下。
+      </p>
+      <div class="grid">
+        <div class="card reveal">
+          <div class="emoji">🧱</div>
+          <h3>密度即重力</h3>
+          <p>ρ 越高，質量越大，g 就越大。同一塊面積上，密度高的岩石會讓重力更大，這也是岩礦常被視為「重」的原因。</p>
+        </div>
+        <div class="card reveal">
+          <div class="emoji">📐</div>
+          <h3>用差值換取精密</h3>
+          <p>Δg = g₂ − g₁ 只量兩點差值即可，省去絕對基準的麻煩；單位 μGal（10⁻⁸ m/s²）級別的差異就足以分辨岩層。</p>
+        </div>
+        <div class="card reveal">
+          <div class="emoji">🕳️</div>
+          <h3>等效板模型</h3>
+          <p>Δg ≈ 2πG·Δρ·h²，把未知的密度結構轉成一個「等效密度板」能算出來的數字。</p>
+          <span class="formula">Δg ≈ 2πG·Δρ·h²</span>
+        </div>
+        <div class="card reveal">
+          <div class="emoji">🌐</div>
+          <h3>地質訊號</h3>
+          <p>板塊邊界、俯衝帶、地下岩礦等密度異常區域，Δg 會比周圍背景大很多，是重要的地質探測訊號。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DATUM + CALCULATOR ================= -->
+  <section id="datum">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-ico">🔄</span>
+        <h2>原點重複測量與資料修正</h2>
+      </div>
+      <p class="lead reveal">
+        因為絕對重力值難以直接測量且儀器校正不夠精準、環境因素會干擾，所以必須在同一基準點
+        （原點／基準點）進行<strong>重複測量</strong>，建立修正後的參考值；之後各測站的相對差值
+        Δgᵢ = gᵢ − g₀ 就是修正後的結果。整個修正流程通常包含免空修正、布格修正與潮汐補正。
+      </p>
+
+      <div class="timeline reveal">
+        <ol>
+          <li>
+            <h3>📍 選點與布點</h3>
+            <p>選擇測點位置（考慮地形、建築、植被…），並建立基準點（原點）。</p>
+          </li>
+          <li>
+            <h3>🔁 原點重複測量</h3>
+            <p>在基準點進行兩次（或多次）測量，檢查儀器穩定性、做資料修正；兩次結果的差異代表漂移與誤差。</p>
+          </li>
+          <li>
+            <h3>📏 各站測量</h3>
+            <p>逐站測量 gᵢ，計算 Δgᵢ = gᵢ − g₀，得到「修正前」的相對重力差值。</p>
+          </li>
+          <li>
+            <h3>🛫 免空修正（Free-Air Correction）</h3>
+            <p>扣除站點高度差造成的引力差：C_FA = 2GΔh ≈ 0.3086 × Δh（單位 mGal）。</p>
+          </li>
+          <li>
+            <h3>🪨 布格修正（Bouguer Correction）</h3>
+            <p>扣除上蓋物質（岩石）造成的附加引力：C_BC = 2πG·ρb·h²。</p>
+          </li>
+          <li>
+            <h3>🌊 潮汐／溫度補正</h3>
+            <p>大氣潮汐、海洋潮汐、溫度與氣壓等因素修正後，才得到可用於反演的 Δg。</p>
+          </li>
+        </ol>
+      </div>
+
+      <!-- ================= INTERACTIVE CALCULATOR ================= -->
+      <div class="calc reveal">
+        <h3>🔢 免空／布格修正 試算工具</h3>
+        <p class="sub">
+          輸入兩站間的重力差 Δg、站點高度差 Δh、平均岩石密度 ρb，即可試算修正前的差值與修正後的結果。
+        </p>
+        <form class="calc-form" id="calcForm">
+          <div class="field">
+            <label for="inDelta">兩站重力差 Δg（mGal）</label>
+            <input id="inDelta" type="number" step="0.001" min="0" value="12.5" required>
+          </div>
+          <div class="field">
+            <label for="inDh">站點高度差 Δh（公尺）</label>
+            <input id="inDh" type="number" step="0.1" min="0" value="15" required>
+          </div>
+          <div class="field">
+            <label for="inRho">平均岩石密度 ρb（kg/m³）</label>
+            <input id="inRho" type="number" step="10" min="0" value="2670" required>
+          </div>
+          <div class="field">
+            <button class="btn" type="submit">🧮 計算修正</button>
+          </div>
+        </form>
+        <div class="calc-out">
+          <div class="out">
+            <div class="v" id="outFreeAir">—</div>
+            <div class="k">免空修正量 C_FA（mGal）</div>
+          </div>
+          <div class="out">
+            <div class="v" id="outBouguer">—</div>
+            <div class="k">布格修正量 C_BC（mGal）</div>
+          </div>
+          <div class="out">
+            <div class="v" id="outCorr">—</div>
+            <div class="k">修正後 Δg（mGal）</div>
+          </div>
+          <div class="out">
+            <div class="v" id="outRho">—</div>
+            <div class="k">等效密度板 ρeq（kg/m³）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EQUIPMENT ================= -->
+  <section id="equip">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-ico">🛠️</span>
+        <h2>實驗設備</h2>
+      </div>
+      <p class="lead reveal">
+        一套完整的相對重力測量設備大致包含：相對重力儀、基準儀器（水準／GPS／三角點）、
+        電力與電量計，以及測量人員與耐心。
+      </p>
+      <img class="lab-img reveal" src="gravity.jpg" alt="重力測勘實驗相關照片">
+      <div class="chip-row reveal" style="margin-bottom:18px">
+        <button class="chip active" data-g="ALL" type="button">全部</button>
+        <button class="chip" data-g="A" type="button">A：重力儀</button>
+        <button class="chip" data-g="B" type="button">B：基準儀器</button>
+        <button class="chip" data-g="C" type="button">C：量測流程</button>
+      </div>
+      <div class="grid">
+        <div class="card reveal" data-g="A">
+          <div class="emoji">🌀</div>
+          <h3>A｜相對重力儀</h3>
+          <p>主力量測儀器，解析度達微克力級（μGal），可直接量得兩站之間的 Δg。</p>
+        </div>
+        <div class="card reveal" data-g="B">
+          <div class="emoji">🧭</div>
+          <h3>B｜基準儀器</h3>
+          <p>全自動水準、GPS／RTK、基準點（三角點）確保測量座標與高度精確。</p>
+        </div>
+        <div class="card reveal" data-g="C">
+          <div class="emoji">🔌</div>
+          <h3>C｜量測流程</h3>
+          <p>電力與電量計、讀數穩定等待、環境紀錄，確保每次測量可比。</p>
+        </div>
+      </div>
+      <div class="tips reveal">
+        <h2>💡 老師／實驗者提醒</h2>
+        <ul>
+          <li>儀器與基準儀器都要定期校正，不可混用。</li>
+          <li>電力品質與電量是穩定讀數的前提。</li>
+          <li>量測前記錄溫度、氣壓、潮汐狀況，做補正依據。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HEART ================= -->
+  <section id="heart">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-ico">📝</span>
+        <h2>我的實驗心得</h2>
+      </div>
+      <p class="lead reveal">
+        把理論搬上現場之後，心得大概是這樣：
+      </p>
+      <div class="grid">
+        <div class="card reveal">
+          <div class="emoji">💡</div>
+          <h3>小數點後幾位決定成敗</h3>
+          <p>儀器量到 μGal 級別，手錶、距離、溫度誤差都會被放大；距離測量必須精準，讀數也要等到穩定。</p>
+        </div>
+        <div class="card reveal">
+          <div class="emoji">🔁</div>
+          <h3>原點兩次測量不可或缺</h3>
+          <p>兩次修正後的結果差異代表漂移；重複性驗證，比單次數據更重要。</p>
+        </div>
+        <div class="card reveal">
+          <div class="emoji">⏳</div>
+          <h3>耗時驚人</h3>
+          <p>小區域也得跑很多測點，每個點都要耐心等待讀數穩定，實驗常常「看似簡單，實則花時間」。</p>
+        </div>
+        <div class="card reveal">
+          <div class="emoji">🌊</div>
+          <h3>環境因素無所不在</h3>
+          <p>潮汐、天氣、溫度、震動；選好時機、做好備份，才不會把雜訊當結論。</p>
+        </div>
+        <div class="card reveal">
+          <div class="emoji">🧠</div>
+          <h3>概念大躍進</h3>
+          <p>「密度」從課本上的抽象名詞，變成可以直接量出來的 Δg；對地質結構的想像，從此有了依據。</p>
+        </div>
+      </div>
+
+      <div class="quote reveal">
+        <p>Δg 那麼小的數字，藏著的那片大地，才叫「密度」。</p>
+        <cite>—— 重力測勘實驗的心得總結</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FUTURE ================= -->
+  <section id="future">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-ico">🗺️</span>
+        <h2>結論與後續</h2>
+      </div>
+      <div class="grid">
+        <div class="card reveal">
+          <div class="emoji">📈</div>
+          <h3>從 Δg 反演密度</h3>
+          <p>修正後的 Δg 能反演地下岩層的等效密度板，進而推斷地質構造與岩層組成。</p>
+        </div>
+        <div class="card reveal">
+          <div class="emoji">🔭</div>
+          <h3>三維反演</h3>
+          <p>多條測線資料加上三維反演，才能更完整地呈現地下物質分層。</p>
+        </div>
+        <div class="card reveal">
+          <div class="emoji">🧪</div>
+          <h3>下次實驗計畫</h3>
+          <p>增加測點密度、做多條線剖面，並與 GPS／地震層位資料比對。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h3>🌍 相對重力測勘實驗 × 心得筆記</h3>
+    <p>
+      © <span id="year">2026</span> · 丈量地表之間的微小重力差，反向推測地底岩層的密度分布與地質構造<br>
+      內容僅供實驗學習參考；實際地質判斷請以專業地質調查資料為準。
+    </p>
+  </div>
+</footer>
+
+<script>
+  /* 設備分類 chips：A 重力儀 / B 基準儀器 / C 量測流程 */
+  document.querySelectorAll('.chip[data-g]').forEach(c=>{
+    c.addEventListener('click', ()=>{
+      document.querySelectorAll('.chip[data-g]').forEach(x=>x.classList.remove('active'));
+      c.classList.add('active');
+      const g = c.dataset.g;
+      document.querySelectorAll('#equip .card').forEach(card=>{
+        card.style.display = (g==='ALL' || card.dataset.g===g) ? '' : 'none';
+      });
+    });
+  });
+
+  /* 年份自動更新 */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* 滾動進入視窗時顯示動畫 */
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('revealed');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold: 0.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ---------- 重力修正試算工具 ----------
+      Δg（mGal）→ m/s²：1 mGal = 10⁻⁵ m/s²
+      Free-Air 修正：C_FA = 2GΔh ≈ 2gΔh / R
+      Bouguer 修正：C_BC = 2πG·ρb·h²
+      Δg_corr = Δg + C_FA − C_BC（修正後的相對重力差值）
+  */
+  const G = 6.674e-11;
+  const g0 = 9.80665;
+  const R = 6.371e6;
+
+  const form = document.getElementById('calcForm');
+  const inDelta = document.getElementById('inDelta');
+  const inDh = document.getElementById('inDh');
+  const inRho = document.getElementById('inRho');
+  const outFreeAir = document.getElementById('outFreeAir');
+  const outBouguer = document.getElementById('outBouguer');
+  const outCorr = document.getElementById('outCorr');
+  const outRho = document.getElementById('outRho');
+
+  function runCalc(){
+    const dh = parseFloat(inDh.value) || 0;
+    const rho = parseFloat(inRho.value) || 0;
+    const meas = (parseFloat(inDelta.value) || 0) * 1e-5; // mGal → m/s²
+    const C_FA = (2 * g0 / R) * dh;                       // Free-Air 修正（m/s²）
+    const C_BC = 2 * Math.PI * G * rho * Math.pow(dh, 2); // Bouguer 修正（m/s²）
+    const corr = meas + C_FA - C_BC;                    // 修正後 Δg（m/s²）
+    outFreeAir.textContent = (C_FA * 1e5).toFixed(3);
+    outBouguer.textContent = (C_BC * 1e5).toFixed(3);
+    outCorr.textContent = (corr * 1e5).toFixed(3);
+    outRho.textContent = dh > 0 ? (corr / (2 * Math.PI * G * Math.pow(dh, 2))).toFixed(0) + ' kg/m³' : '—';
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    runCalc();
+  });
+  form.addEventListener('input', runCalc);
+  runCalc();
+</script>
+</body>
+</html>
