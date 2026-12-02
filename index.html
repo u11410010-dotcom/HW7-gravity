@@ -3,21 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🌍 相對重力測勘實驗 × 心得筆記｜地表之重</title>
+<title>作業 7｜重力測站資料約化 ─ 中文題目說明與解答</title>
 <style>
   :root{
-    --bg:#eef3fa;
-    --ink:#16213a;
-    --muted:#64748b;
+    --bg:#f4f7fb;
     --card:#ffffff;
-    --a:#f59e0b;
-    --b:#ef4444;
-    --c:#2563eb;
-    --ok:#16a34a;
-    --bad:#dc2626;
+    --ink:#1e293b;
+    --muted:#64748b;
     --line:#e2e8f0;
+    --blue:#2563eb;
+    --violet:#7c3aed;
+    --pink:#db2777;
+    --amber:#f59e0b;
+    --green:#16a34a;
+    --red:#dc2626;
     --radius:20px;
-    --shadow:0 8px 24px rgba(15,23,42,.09);
+    --shadow:0 8px 24px rgba(15,23,42,.08);
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
@@ -31,9 +32,10 @@
     color:var(--ink);
     min-height:100vh;
     padding-bottom:60px;
+    line-height:1.8;
   }
   .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
-  section{scroll-margin-top:90px}
+  section{scroll-margin-top:90px;padding:44px 0 8px}
 
   /* ---------- Header ---------- */
   header{
@@ -68,20 +70,18 @@
   /* ---------- Hero ---------- */
   .hero{text-align:center;padding:56px 0 26px}
   .kicker{
-    display:inline-block;background:#fff;color:#2563eb;border:1px solid #bfdbfe;
+    display:inline-block;background:#fff;color:var(--blue);border:1px solid #bfdbfe;
     font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;margin-bottom:16px;
   }
   .hero h2{margin:0 auto 14px;max-width:780px;font-size:clamp(28px,5vw,44px);line-height:1.3;letter-spacing:.5px}
-  .hero .lead{max-width:780px;margin:0 auto 26px;font-size:17px;line-height:1.95;color:#334155}
+  .hero .lead{max-width:820px;margin:0 auto 26px;font-size:17px;line-height:1.95;color:#334155}
   .hero-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:880px;margin:0 auto}
-
   .dcard{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 18px;text-align:center}
   .dcard .emoji{font-size:40px}
   .dcard h3{margin:8px 0 6px;font-size:18px}
   .dcard p{margin:0;font-size:14px;line-height:1.8;color:#475569}
 
   /* ---------- Sections ---------- */
-  section{padding:44px 0 8px}
   .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
   .sec-ico{font-size:34px}
   .sec-head h2{margin:0;font-size:clamp(22px,3.4vw,30px);letter-spacing:.3px}
@@ -97,88 +97,66 @@
     border-radius:10px;padding:8px 12px;font-family:Consolas,"Courier New",monospace;font-size:14px;font-weight:700;
   }
 
-  /* ---------- Lab image ---------- */
-  .lab-img{
-    width:100%;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line);
-    display:block;margin:0 auto 24px;background:#fff;
-  }
+  /* ---------- Problem ---------- */
+  .problem-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+  .problem-card h3{margin:0 0 14px;font-size:20px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:6px}
+  .stat{background:linear-gradient(180deg,#f8fafc,#fff);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+  .stat .label{font-size:12.5px;color:var(--muted);font-weight:700;margin-bottom:6px}
+  .stat .value{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+  .stat .unit{font-size:12.5px;color:var(--muted);font-weight:600}
+  .part{border-top:1px dashed var(--line);margin-top:20px;padding-top:18px}
+  .part h4{margin:0 0 8px;font-size:18px}
+  .part p{margin:0 0 8px;font-size:15px;color:#334155}
+  .part .sub{margin:0;font-size:14.5px;color:var(--muted)}
 
-  /* ---------- Timeline (修正流程) ---------- */
-  .timeline{position:relative;max-width:860px;margin:8px auto 0;padding-left:28px}
-  .timeline::before{content:'';position:absolute;left:9px;top:8px;bottom:8px;width:3px;background:linear-gradient(#2563eb,#7c3aed,#db2777);border-radius:3px}
-  .timeline ol{list-style:none;margin:0;padding:0;position:relative}
-  .timeline li{position:relative;padding:0 0 24px}
-  .timeline li::before{
-    content:'';position:absolute;left:-28px;top:4px;width:15px;height:15px;border-radius:50%;
-    background:#7c3aed;box-shadow:0 0 0 5px #ede9fe;
+  /* ---------- Steps ---------- */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:20px}
+  .step{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;position:relative;overflow:hidden}
+  .step .num{
+    position:absolute;top:14px;right:18px;font-size:52px;font-weight:800;color:#e2e8f0;line-height:1;
   }
-  .timeline h3{margin:0 0 6px;font-size:17px}
-  .timeline p{margin:0;font-size:14.5px;line-height:1.85;color:#475569}
+  .step h3{margin:0 0 10px;font-size:18px}
+  .step p{margin:0 0 12px;font-size:14.5px;color:#475569;line-height:1.9}
+  .formula-big{
+    display:block;background:#f8fafc;border:2px dashed #cbd5e1;border-radius:12px;
+    padding:12px 14px;font-family:Consolas,"Courier New",monospace;font-size:15px;font-weight:700;
+    color:#1e40af;overflow-x:auto;white-space:nowrap;
+  }
+  .formula-big .res{color:#9a3412}
 
-  /* ---------- Calculator ---------- */
-  .calc{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
-  .calc h3{margin:0 0 6px;font-size:20px}
-  .calc .sub{font-size:14px;color:var(--muted);margin:0 0 18px;line-height:1.8}
-  form.calc-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;align-items:end}
-  .field label{display:block;font-size:13px;font-weight:700;color:#334155;margin-bottom:6px}
-  .field input{
-    width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;
-    font-family:inherit;color:var(--ink);background:#fbfdff;
-  }
-  .field input:focus{outline:none;border-color:#2563eb;background:#fff}
-  .btn{
-    background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border:0;border-radius:12px;
-    padding:12px 22px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;
-    box-shadow:0 5px 14px rgba(37,99,235,.3);
-  }
-  .btn:hover{filter:brightness(1.08)}
-  .calc-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:20px}
-  .out{background:#f8fafc;border:2px dashed #cbd5e1;border-radius:14px;padding:14px;text-align:center}
-  .out .v{font-size:25px;font-weight:800;color:#2563eb}
-  .out .k{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:3px}
+  /* ---------- Formula table ---------- */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
+  table{border-collapse:collapse;width:100%;font-size:14.5px}
+  th,td{padding:12px 16px;text-align:left;border-bottom:1px solid rgba(226,232,240,.7);vertical-align:top}
+  thead th{background:#eff6ff;font-weight:700}
+  tbody tr:last-child td{border-bottom:none}
+  td .fz{font-family:Consolas,"Courier New",monospace;font-weight:700;color:#1e40af;white-space:nowrap}
 
-  /* ---------- Chips ---------- */
-  .chip-row{display:flex;gap:10px;flex-wrap:wrap}
-  .chip{
-    border:2px solid var(--line);background:#fff;font-family:inherit;font-size:14px;font-weight:600;
-    padding:8px 14px;border-radius:999px;cursor:pointer;color:var(--muted);transition:.16s;
-  }
-  .chip:hover{border-color:#94a3b8}
-  .chip.active{color:#fff;border-color:transparent}
-  .chip.active[data-g="ALL"]{background:linear-gradient(135deg,#334155,#0f172a)}
-  .chip.active[data-g="A"]{background:var(--a)}
-  .chip.active[data-g="B"]{background:var(--b)}
-  .chip.active[data-g="C"]{background:var(--c)}
+  /* ---------- Results ---------- */
+  .result-hero{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:28px}
+  .result-hero h3{margin:0 0 14px;font-size:20px}
+  .result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+  .result-box{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:14px;text-align:center}
+  .result-box .v{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+  .result-box .k{font-size:12.5px;opacity:.9;font-weight:700;margin-top:4px}
 
-  /* ---------- Tips ---------- */
-  .tips{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px}
-  .tips h2{font-size:17px;margin:0 0 10px;color:#2563eb}
-  .tips ul{margin:0;padding-left:20px;font-size:14px;line-height:2;color:#334155}
-
-  /* ---------- Quote ---------- */
-  .quote{
-    background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:2px solid #c7d2fe;border-radius:var(--radius);
-    box-shadow:var(--shadow);padding:28px;text-align:center;
-  }
-  .quote p{margin:0 auto;max-width:720px;font-size:19px;font-weight:700;line-height:1.9}
-  .quote cite{display:block;margin-top:12px;font-size:13px;color:var(--muted);font-style:normal;font-weight:600}
+  /* ---------- Takeaway ---------- */
+  .takeaway{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+  .takeaway h3{margin:0 0 10px;font-size:18px}
+  .takeaway ul{margin:0;padding-left:20px;font-size:14.5px;line-height:2;color:#334155}
+  .takeaway li{margin-bottom:6px}
 
   /* ---------- Footer ---------- */
   footer{background:linear-gradient(135deg,#0f172a,#1e293b);color:#cbd5e1;margin-top:60px;padding:34px 0 40px;text-align:center}
   footer h3{color:#fff;margin:0 0 8px;font-size:19px}
   footer p{margin:0;font-size:13.5px;line-height:1.9}
 
-  /* ---------- Reveal ---------- */
-  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
-  .reveal.revealed{opacity:1;transform:none}
-  @media(prefers-reduced-motion:reduce){
-    .reveal{opacity:1;transform:none;transition:none}
-    html{scroll-behavior:auto}
+  @media(max-width:860px){
+    .stats{grid-template-columns:repeat(2,1fr)}
   }
-
   @media(max-width:560px){
-    .timeline{padding-left:22px}
-    .timeline li::before{left:-22px}
+    .stats{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -186,23 +164,26 @@
 
 <header>
   <div class="wrap">
-    <h1>🌍 相對重力測勘實驗 × 心得筆記</h1>
-    <p>丈量地表之間的微小重力差，反向推測地底岩層的密度分布與地質構造</p>
+    <h1>🌍 重力測站資料約化</h1>
+    <p>作業 7 · Gravity Station Data Reduction</p>
     <div class="badge-row">
-      <span class="badge">Δg 重力差</span>
-      <span class="badge">密度分布</span>
-      <span class="badge">地質構造</span>
+      <span class="badge">Δg 重力異常</span>
+      <span class="badge">自由空氣修正</span>
+      <span class="badge">布蓋修正</span>
+      <span class="badge">GRS80</span>
     </div>
   </div>
 </header>
 
 <nav class="topnav">
   <div class="wrap">
-    <a href="#concept">🧭 理論</a>
-    <a href="#datum">🔄 原點與修正</a>
-    <a href="#equip">🛠 設備</a>
-    <a href="#heart">📝 心得</a>
-    <a href="#future">🗺 結論</a>
+    <a href="#problem">📋 題目</a>
+    <a href="#idea">💡 核心想法</a>
+    <a href="#steps">🧭 解題步驟</a>
+    <a href="#reasons">❓ 原因</a>
+    <a href="#formulas">📐 公式</a>
+    <a href="#results">✅ 結果</a>
+    <a href="#takeaway">📝 心得</a>
   </div>
 </nav>
 
@@ -210,271 +191,348 @@
   <!-- ================= HERO ================= -->
   <section id="top" class="hero">
     <div class="wrap">
-      <span class="kicker">🧭 大學地質科學 · 實驗筆記</span>
-      <h2>在兩個測點之間，丈量微小的「地」。</h2>
+      <span class="kicker">🧭 地球物理 · 作業 7 / Homework 7</span>
+      <h2>給定一座測站的觀測重力，怎麼一步步算出「自由空氣異常」與「布蓋異常」？</h2>
       <p class="lead">
-        相對重力測量（Relative Gravity Survey）量測的不是「g 是多少」，而是兩個測站之間的
-        重力加速度差值 Δg = g₂ − g₁。儀器解析度高達微克力級（μGal），能探測到地下岩層密度
-        分布與厚度變化的訊號；藉由修正後的 Δg，推估地底的岩石密度，進而理解它的地質構造。
+        重力測站量到的是「地表之重」，但地表之重不是真實的地心重力 —— 它被站高、被腳下岩石、被海水蓋了一層。
+        先用 GRS80 理論重力換算「應該是多少」，再依序扣（或補）高度、質量效應，最後留下來的就是重力異常。
       </p>
       <div class="hero-cards">
-        <div class="dcard reveal">
+        <div class="dcard">
           <div class="emoji">⚖️</div>
           <h3>g₀ ≈ 9.80665 m/s²</h3>
           <p>地表重力加速度的國際標準值</p>
         </div>
-        <div class="dcard reveal">
+        <div class="dcard">
           <div class="emoji">📏</div>
-          <h3>Δg = g₂ − g₁</h3>
-          <p>相對重力差值，單位是 μGal（微克力，1 μGal = 10⁻⁸ m/s²）</p>
+          <h3>Δg = g_obs − g_th + FAC − BC</h3>
+          <p>重力異常 = 觀測值 − 理論值 + 加回的高度效應 − 扣掉的質量效應</p>
         </div>
-        <div class="dcard reveal">
+        <div class="dcard">
           <div class="emoji">🪨</div>
-          <h3>Δg 大 ⇔ 密度大</h3>
-          <p>地下密度較高的岩層（如岩礦），會「拉」得比較重</p>
+          <h3>負異常 → 密度低</h3>
+          <p>−88.4 mGal 代表地下整體密度偏低（如沉積盆地、水層）</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= THEORY ================= -->
-  <section id="concept">
+  <!-- ================= 題目 ================= -->
+  <section id="problem">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-ico">📋</span>
+        <h2>題目長這樣</h2>
+      </div>
+      <p class="lead reveal">已知某重力測站的下列資料：</p>
+
+      <div class="card problem-card reveal">
+        <h3>重力測站基本資料</h3>
+        <div class="stats">
+          <div class="stat">
+            <div class="label">緯度 Latitude</div>
+            <div class="value">48.1195° <span class="unit">N</span></div>
+          </div>
+          <div class="stat">
+            <div class="label">經度 Longitude</div>
+            <div class="value">12.1878° <span class="unit">E</span></div>
+          </div>
+          <div class="stat">
+            <div class="label">高程 Elevation</div>
+            <div class="value">487.9 <span class="unit">m</span></div>
+          </div>
+          <div class="stat">
+            <div class="label">觀測重力 Observed gravity</div>
+            <div class="value">980,717.39 <span class="unit">mGal</span></div>
+          </div>
+        </div>
+
+        <div class="part">
+          <h4>(a) 請計算：理論重力、自由空氣修正、布蓋修正、自由空氣重力異常、布蓋重力異常</h4>
+          <p class="sub">計算：i) theoretical gravity　ii) free air correction　iii) Bouguer correction　iv) free air gravity anomaly　v) Bouguer gravity anomaly。</p>
+        </div>
+
+        <div class="part">
+          <h4>(b) 同一個測站搬到海面上（水深 487.9 m），重新計算自由空氣與布蓋重力異常</h4>
+          <p class="sub">假設測站有完全相同的緯度、經度與觀測重力，但位於海面下方 487.9 m 的水層中 —— 腳下是水，不是岩石。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 核心想法 ================= -->
+  <section id="idea">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-ico">💡</span>
+        <h2>核心想法：為什麼要「修正」？</h2>
+      </div>
+      <p class="lead reveal">
+        重力儀量到的是地表，但你要比較的是「理論上這個位置應該有多重」。兩者之間差了一大堆「應該被扣掉、應該被加上去」的東西：
+        緯度造成的地球自轉與扁率效應、站高造成的離地心距離變化、腳下岩石／水的實質質量。把這些一項項剝除，剩下的才是地下構造發出的訊號。
+      </p>
+
+      <div class="grid">
+        <div class="card reveal">
+          <div class="emoji">🧭</div>
+          <h3>緯度決定理論重力</h3>
+          <p>地球自轉離心力與赤道凸起（扁率），讓同等高度下緯度不同、理論重力不同。先換算出「該緯度應該是多少」。</p>
+          <span class="formula">g_th = 978032.67715 × (1 + 0.00193185 sin²φ) / √(1 − 0.00669438 sin²φ)</span>
+        </div>
+        <div class="card reveal">
+          <div class="emoji">🛰️</div>
+          <h3>高度 → 自由空氣修正</h3>
+          <p>站高讓重力變小（離地心遠）。假設中間只有空氣，每上升 1 m 補回約 0.3086 mGal。</p>
+          <span class="formula">FAC = 0.3086 × h</span>
+        </div>
+        <div class="card reveal">
+          <div class="emoji">🪨</div>
+          <h3>質量 → 布蓋修正</h3>
+          <p>站與基準面之間的岩石板有實質質量，會增加引力。用板狀模型扣掉：2πGρh。</p>
+          <span class="formula">BC = 2πGρh</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 解題步驟 ================= -->
+  <section id="steps">
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="sec-ico">🧭</span>
-        <h2>理論基礎：重力與密度</h2>
+        <h2>解題步驟：從觀測值到重力異常</h2>
       </div>
-      <p class="lead reveal">
-        根據萬有引力定律，g = GM/r²；密度 ρ 越高的物質，質量越大，對外界引力就越強。
-        地殼不同深處的岩層密度差異很大，藉由量測表層的微小引力差，就能「看」進去地下。
-      </p>
-      <div class="grid">
-        <div class="card reveal">
-          <div class="emoji">🧱</div>
-          <h3>密度即重力</h3>
-          <p>ρ 越高，質量越大，g 就越大。同一塊面積上，密度高的岩石會讓重力更大，這也是岩礦常被視為「重」的原因。</p>
+      <p class="lead reveal">五個步驟，從觀測值 g_obs 一路算到布蓋異常 Δg_B：</p>
+
+      <div class="steps">
+        <div class="step reveal">
+          <div class="num">1</div>
+          <h3>先算「應該是多少」：理論重力</h3>
+          <p>用 GRS80 正常重力公式，把緯度 φ = 48.1195° 代入。這一步只跟緯度有關，與站高、地下無關。</p>
+          <span class="formula-big">g_th = 978032.67715 × (1 + 0.00193185 sin²φ) / √(1 − 0.00669438 sin²φ)<br>≈ <span class="res">980,901.7 mGal</span></span>
         </div>
-        <div class="card reveal">
-          <div class="emoji">📐</div>
-          <h3>用差值換取精密</h3>
-          <p>Δg = g₂ − g₁ 只量兩點差值即可，省去絕對基準的麻煩；單位 μGal（10⁻⁸ m/s²）級別的差異就足以分辨岩層。</p>
+        <div class="step reveal">
+          <div class="num">2</div>
+          <h3>把測站「放回」基準面：自由空氣修正</h3>
+          <p>站高 487.9 m。假設中間無物質，每升 1 m 補回約 0.3086 mGal。</p>
+          <span class="formula-big">FAC = 0.3086 × h = 0.3086 × 487.9 ≈ <span class="res">+150.5 mGal</span></span>
         </div>
-        <div class="card reveal">
-          <div class="emoji">🕳️</div>
-          <h3>等效板模型</h3>
-          <p>Δg ≈ 2πG·Δρ·h²，把未知的密度結構轉成一個「等效密度板」能算出來的數字。</p>
-          <span class="formula">Δg ≈ 2πG·Δρ·h²</span>
+        <div class="step reveal">
+          <div class="num">3</div>
+          <h3>扣掉腳下的岩板：布蓋修正</h3>
+          <p>站與基準面之間是岩石板，用 2πGρh 算。ρ = 2.67 g/cm³。</p>
+          <span class="formula-big">BC = 2πGρh = 0.04193 × 2.67 × 487.9 ≈ <span class="res">54.6 mGal</span></span>
         </div>
-        <div class="card reveal">
-          <div class="emoji">🌐</div>
-          <h3>地質訊號</h3>
-          <p>板塊邊界、俯衝帶、地下岩礦等密度異常區域，Δg 會比周圍背景大很多，是重要的地質探測訊號。</p>
+        <div class="step reveal">
+          <div class="num">4</div>
+          <h3>得到自由空氣異常</h3>
+          <p>Δg_FA = g_obs − g_th + FAC。這是「只考慮高度效應」的異常，也稱 Faye anomaly。</p>
+          <span class="formula-big">Δg_FA = 980,717.39 − 980,901.7 + 150.5 ≈ <span class="res">−33.8 mGal</span></span>
+        </div>
+        <div class="step reveal">
+          <div class="num">5</div>
+          <h3>得到布蓋異常</h3>
+          <p>再扣掉岩石板效應：Δg_B = Δg_FA − BC。負值表示地下密度比標準地殼低。</p>
+          <span class="formula-big">Δg_B = −33.8 − 54.6 ≈ <span class="res">−88.4 mGal</span></span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= DATUM + CALCULATOR ================= -->
-  <section id="datum">
+  <!-- ================= 原因 ================= -->
+  <section id="reasons">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="sec-ico">🔄</span>
-        <h2>原點重複測量與資料修正</h2>
-      </div>
-      <p class="lead reveal">
-        因為絕對重力值難以直接測量且儀器校正不夠精準、環境因素會干擾，所以必須在同一基準點
-        （原點／基準點）進行<strong>重複測量</strong>，建立修正後的參考值；之後各測站的相對差值
-        Δgᵢ = gᵢ − g₀ 就是修正後的結果。整個修正流程通常包含免空修正、布格修正與潮汐補正。
-      </p>
-
-      <div class="timeline reveal">
-        <ol>
-          <li>
-            <h3>📍 選點與布點</h3>
-            <p>選擇測點位置（考慮地形、建築、植被…），並建立基準點（原點）。</p>
-          </li>
-          <li>
-            <h3>🔁 原點重複測量</h3>
-            <p>在基準點進行兩次（或多次）測量，檢查儀器穩定性、做資料修正；兩次結果的差異代表漂移與誤差。</p>
-          </li>
-          <li>
-            <h3>📏 各站測量</h3>
-            <p>逐站測量 gᵢ，計算 Δgᵢ = gᵢ − g₀，得到「修正前」的相對重力差值。</p>
-          </li>
-          <li>
-            <h3>🛫 免空修正（Free-Air Correction）</h3>
-            <p>扣除站點高度差造成的引力差：C_FA = 2GΔh ≈ 0.3086 × Δh（單位 mGal）。</p>
-          </li>
-          <li>
-            <h3>🪨 布格修正（Bouguer Correction）</h3>
-            <p>扣除上蓋物質（岩石）造成的附加引力：C_BC = 2πG·ρb·h²。</p>
-          </li>
-          <li>
-            <h3>🌊 潮汐／溫度補正</h3>
-            <p>大氣潮汐、海洋潮汐、溫度與氣壓等因素修正後，才得到可用於反演的 Δg。</p>
-          </li>
-        </ol>
-      </div>
-
-      <!-- ================= INTERACTIVE CALCULATOR ================= -->
-      <div class="calc reveal">
-        <h3>🔢 免空／布格修正 試算工具</h3>
-        <p class="sub">
-          輸入兩站間的重力差 Δg、站點高度差 Δh、平均岩石密度 ρb，即可試算修正前的差值與修正後的結果。
-        </p>
-        <form class="calc-form" id="calcForm">
-          <div class="field">
-            <label for="inDelta">兩站重力差 Δg（mGal）</label>
-            <input id="inDelta" type="number" step="0.001" min="0" value="12.5" required>
-          </div>
-          <div class="field">
-            <label for="inDh">站點高度差 Δh（公尺）</label>
-            <input id="inDh" type="number" step="0.1" min="0" value="15" required>
-          </div>
-          <div class="field">
-            <label for="inRho">平均岩石密度 ρb（kg/m³）</label>
-            <input id="inRho" type="number" step="10" min="0" value="2670" required>
-          </div>
-          <div class="field">
-            <button class="btn" type="submit">🧮 計算修正</button>
-          </div>
-        </form>
-        <div class="calc-out">
-          <div class="out">
-            <div class="v" id="outFreeAir">—</div>
-            <div class="k">免空修正量 C_FA（mGal）</div>
-          </div>
-          <div class="out">
-            <div class="v" id="outBouguer">—</div>
-            <div class="k">布格修正量 C_BC（mGal）</div>
-          </div>
-          <div class="out">
-            <div class="v" id="outCorr">—</div>
-            <div class="k">修正後 Δg（mGal）</div>
-          </div>
-          <div class="out">
-            <div class="v" id="outRho">—</div>
-            <div class="k">等效密度板 ρeq（kg/m³）</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= EQUIPMENT ================= -->
-  <section id="equip">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-ico">🛠️</span>
-        <h2>實驗設備</h2>
-      </div>
-      <p class="lead reveal">
-        一套完整的相對重力測量設備大致包含：相對重力儀、基準儀器（水準／GPS／三角點）、
-        電力與電量計，以及測量人員與耐心。
-      </p>
-      <img class="lab-img reveal" src="gravity.jpg" alt="重力測勘實驗相關照片">
-      <div class="chip-row reveal" style="margin-bottom:18px">
-        <button class="chip active" data-g="ALL" type="button">全部</button>
-        <button class="chip" data-g="A" type="button">A：重力儀</button>
-        <button class="chip" data-g="B" type="button">B：基準儀器</button>
-        <button class="chip" data-g="C" type="button">C：量測流程</button>
+        <span class="sec-ico">❓</span>
+        <h2>原因：每個修正背後是什麼</h2>
       </div>
       <div class="grid">
-        <div class="card reveal" data-g="A">
-          <div class="emoji">🌀</div>
-          <h3>A｜相對重力儀</h3>
-          <p>主力量測儀器，解析度達微克力級（μGal），可直接量得兩站之間的 Δg。</p>
-        </div>
-        <div class="card reveal" data-g="B">
+        <div class="card reveal">
           <div class="emoji">🧭</div>
-          <h3>B｜基準儀器</h3>
-          <p>全自動水準、GPS／RTK、基準點（三角點）確保測量座標與高度精確。</p>
-        </div>
-        <div class="card reveal" data-g="C">
-          <div class="emoji">🔌</div>
-          <h3>C｜量測流程</h3>
-          <p>電力與電量計、讀數穩定等待、環境紀錄，確保每次測量可比。</p>
-        </div>
-      </div>
-      <div class="tips reveal">
-        <h2>💡 老師／實驗者提醒</h2>
-        <ul>
-          <li>儀器與基準儀器都要定期校正，不可混用。</li>
-          <li>電力品質與電量是穩定讀數的前提。</li>
-          <li>量測前記錄溫度、氣壓、潮汐狀況，做補正依據。</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= HEART ================= -->
-  <section id="heart">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-ico">📝</span>
-        <h2>我的實驗心得</h2>
-      </div>
-      <p class="lead reveal">
-        把理論搬上現場之後，心得大概是這樣：
-      </p>
-      <div class="grid">
-        <div class="card reveal">
-          <div class="emoji">💡</div>
-          <h3>小數點後幾位決定成敗</h3>
-          <p>儀器量到 μGal 級別，手錶、距離、溫度誤差都會被放大；距離測量必須精準，讀數也要等到穩定。</p>
+          <h3>緯度（理論重力）</h3>
+          <p>原因：地球會自轉（離心力）且兩極較扁（橢球偏心率），理論重力隨緯度變化。公式中的 sin²φ 與 √(1−0.00669438 sin²φ) 就是這兩個效應。</p>
         </div>
         <div class="card reveal">
-          <div class="emoji">🔁</div>
-          <h3>原點兩次測量不可或缺</h3>
-          <p>兩次修正後的結果差異代表漂移；重複性驗證，比單次數據更重要。</p>
+          <div class="emoji">🛰️</div>
+          <h3>高度（自由空氣修正）</h3>
+          <p>原因：站高使儀器離地心更遠，重力應減。但儀器真的量到的是「減掉」的數字，要加回 FAC = 0.3086 mGal/m 來還原本「應該有的空氣層」。</p>
         </div>
         <div class="card reveal">
-          <div class="emoji">⏳</div>
-          <h3>耗時驚人</h3>
-          <p>小區域也得跑很多測點，每個點都要耐心等待讀數穩定，實驗常常「看似簡單，實則花時間」。</p>
+          <div class="emoji">🪨</div>
+          <h3>質量（布蓋修正）</h3>
+          <p>原因：站與基準面之間的岩石不是空氣，而是真實質量，會「拉」重力儀增加讀數。要扣 BC = 2πGρh，把岩石板效應去掉。</p>
         </div>
         <div class="card reveal">
           <div class="emoji">🌊</div>
-          <h3>環境因素無所不在</h3>
-          <p>潮汐、天氣、溫度、震動；選好時機、做好備份，才不會把雜訊當結論。</p>
+          <h3>介質變化（海洋）</h3>
+          <p>原因：把測站移到海面下方，腳下從岩石（ρ=2.67）換成水（ρw=1.03），質量直接少了；布蓋修正要改用水的密度，且水層在基準面下方，要處理「移除水層」的效應。</p>
         </div>
-        <div class="card reveal">
-          <div class="emoji">🧠</div>
-          <h3>概念大躍進</h3>
-          <p>「密度」從課本上的抽象名詞，變成可以直接量出來的 Δg；對地質結構的想像，從此有了依據。</p>
-        </div>
-      </div>
-
-      <div class="quote reveal">
-        <p>Δg 那麼小的數字，藏著的那片大地，才叫「密度」。</p>
-        <cite>—— 重力測勘實驗的心得總結</cite>
       </div>
     </div>
   </section>
 
-  <!-- ================= FUTURE ================= -->
-  <section id="future">
+  <!-- ================= 公式 ================= -->
+  <section id="formulas">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="sec-ico">🗺️</span>
-        <h2>結論與後續</h2>
+        <span class="sec-ico">📐</span>
+        <h2>公式速查</h2>
       </div>
-      <div class="grid">
-        <div class="card reveal">
-          <div class="emoji">📈</div>
-          <h3>從 Δg 反演密度</h3>
-          <p>修正後的 Δg 能反演地下岩層的等效密度板，進而推斷地質構造與岩層組成。</p>
+
+      <div class="table-wrap reveal">
+        <table>
+          <thead>
+            <tr><th>項目</th><th>公式</th><th>備註</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>理論重力 g_th</td>
+              <td class="fz">g_th = 978032.67715 × (1 + 0.00193185 sin²φ) / √(1 − 0.00669438 sin²φ)</td>
+              <td>GRS80 正常重力公式，僅依緯度 φ 計算</td>
+            </tr>
+            <tr>
+              <td>自由空氣修正 FAC</td>
+              <td class="fz">FAC = 0.3086 × h</td>
+              <td>h 以公尺為單位，結果為 mGal</td>
+            </tr>
+            <tr>
+              <td>布蓋修正 BC</td>
+              <td class="fz">BC = 2πGρh = 0.04193 ρ h</td>
+              <td>ρ 以 g/cm³ 為單位；岩石 2.67、海水 1.03</td>
+            </tr>
+            <tr>
+              <td>自由空氣異常 Δg_FA</td>
+              <td class="fz">Δg_FA = g_obs − g_th + FAC</td>
+              <td>也稱為 Faye gravity anomaly</td>
+            </tr>
+            <tr>
+              <td>布蓋異常 Δg_B</td>
+              <td class="fz">Δg_B = g_obs − g_th + FAC − BC</td>
+              <td>已移除水平板（岩石／水）效應</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="soft" style="font-size:0.85rem; color:var(--muted); margin-top:12px;">
+        單位小抄：1 Gal = 1 cm/s² = 10⁴ mGal；地表平均重力約 980,000 mGal。
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= 結果 ================= -->
+  <section id="results">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-ico">✅</span>
+        <h2>結果：參考數值（供驗算）</h2>
+      </div>
+
+      <div class="result-hero reveal">
+        <h3>（a）陸地測站：ρ = 2.67 g/cm³</h3>
+        <div class="result-grid">
+          <div class="result-box">
+            <div class="v">980,901.7</div>
+            <div class="k">理論重力 g_th（mGal）</div>
+          </div>
+          <div class="result-box">
+            <div class="v">+150.5</div>
+            <div class="k">自由空氣修正 FAC（mGal）</div>
+          </div>
+          <div class="result-box">
+            <div class="v">54.6</div>
+            <div class="k">布蓋修正 BC（mGal）</div>
+          </div>
+          <div class="result-box">
+            <div class="v">−33.8</div>
+            <div class="k">自由空氣異常 Δg_FA（mGal）</div>
+          </div>
+          <div class="result-box">
+            <div class="v">−88.4</div>
+            <div class="k">布蓋異常 Δg_B（mGal）</div>
+          </div>
         </div>
-        <div class="card reveal">
-          <div class="emoji">🔭</div>
-          <h3>三維反演</h3>
-          <p>多條測線資料加上三維反演，才能更完整地呈現地下物質分層。</p>
+      </div>
+
+      <div class="result-hero reveal" style="background:linear-gradient(135deg,#0ea5e9,#2563eb);margin-top:16px;">
+        <h3>（b）海洋測站：水深 487.9 m，ρw = 1.03 g/cm³</h3>
+        <div class="result-grid">
+          <div class="result-box">
+            <div class="v">21.1</div>
+            <div class="k">水層布蓋修正 BCw（mGal）</div>
+          </div>
+          <div class="result-box">
+            <div class="v">−184.3</div>
+            <div class="k">自由空氣異常 Δg_FA（mGal）</div>
+          </div>
+          <div class="result-box">
+            <div class="v">−205.4</div>
+            <div class="k">布蓋異常 Δg_B（mGal）</div>
+          </div>
         </div>
-        <div class="card reveal">
-          <div class="emoji">🧪</div>
-          <h3>下次實驗計畫</h3>
-          <p>增加測點密度、做多條線剖面，並與 GPS／地震層位資料比對。</p>
+        <p style="margin:16px 0 0;font-size:14px;opacity:.92;">
+          同一顆儀器讀數（980,717.39 mGal）在陸地上得到 −88.4 mGal，搬到海上卻變成 −205.4 mGal —— 差別不在數學，而在「腳下踩的是什麼」。
+        </p>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <h3 style="margin:0 0 10px;font-size:18px;">完整結果對照表</h3>
+        <div class="table-wrap" style="box-shadow:none;">
+          <table>
+            <thead>
+              <tr>
+                <th>項目</th>
+                <th class="n">(a) 陸地 ρ = 2.67</th>
+                <th class="n">(b) 海面 ρw = 1.03</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>理論重力 g_th (mGal)</td>
+                <td class="n">980,901.7</td>
+                <td class="n">980,901.7</td>
+              </tr>
+              <tr>
+                <td>自由空氣修正 FAC (mGal)</td>
+                <td class="n">+150.5</td>
+                <td class="n">0</td>
+              </tr>
+              <tr>
+                <td>布蓋修正 BC (mGal)</td>
+                <td class="n">54.6</td>
+                <td class="n">21.1</td>
+              </tr>
+              <tr style="background:rgba(254,243,199,.5);">
+                <td>自由空氣異常 Δg_FA (mGal)</td>
+                <td class="n">−33.8</td>
+                <td class="n">−184.3</td>
+              </tr>
+              <tr style="background:rgba(254,243,199,.5);">
+                <td>布蓋異常 Δg_B (mGal)</td>
+                <td class="n">−88.4</td>
+                <td class="n">−205.4</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 心得 ================= -->
+  <section id="takeaway">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-ico">📝</span>
+        <h2>帶走三句話</h2>
+      </div>
+      <div class="takeaway reveal">
+        <h3>重力異常 = 觀測值 − 理論值 + 該加的修正 − 該扣的修正</h3>
+        <ul>
+          <li>每一個修正項對應一個物理原因：緯度、高度、質量。</li>
+          <li>自由空氣異常只看高度效應；布蓋異常再扣掉岩石／水的板狀質量。</li>
+          <li>（b）題的核心提醒：修正的是「介質」，不是「數字」——海水換掉岩石，異常就會整個變。</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -482,79 +540,13 @@
 
 <footer>
   <div class="wrap">
-    <h3>🌍 相對重力測勘實驗 × 心得筆記</h3>
+    <h3>🌍 重力測站資料約化</h3>
     <p>
-      © <span id="year">2026</span> · 丈量地表之間的微小重力差，反向推測地底岩層的密度分布與地質構造<br>
-      內容僅供實驗學習參考；實際地質判斷請以專業地質調查資料為準。
+      © 2026 · 作業 7｜重力測站資料約化<br>
+      原始題目：作業 7.png<br>
+      本頁為中文題目說明與解答整理，數值僅供學習驗算。
     </p>
   </div>
 </footer>
-
-<script>
-  /* 設備分類 chips：A 重力儀 / B 基準儀器 / C 量測流程 */
-  document.querySelectorAll('.chip[data-g]').forEach(c=>{
-    c.addEventListener('click', ()=>{
-      document.querySelectorAll('.chip[data-g]').forEach(x=>x.classList.remove('active'));
-      c.classList.add('active');
-      const g = c.dataset.g;
-      document.querySelectorAll('#equip .card').forEach(card=>{
-        card.style.display = (g==='ALL' || card.dataset.g===g) ? '' : 'none';
-      });
-    });
-  });
-
-  /* 年份自動更新 */
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  /* 滾動進入視窗時顯示動畫 */
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){
-        e.target.classList.add('revealed');
-        io.unobserve(e.target);
-      }
-    });
-  }, {threshold: 0.12});
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-  /* ---------- 重力修正試算工具 ----------
-      Δg（mGal）→ m/s²：1 mGal = 10⁻⁵ m/s²
-      Free-Air 修正：C_FA = 2GΔh ≈ 2gΔh / R
-      Bouguer 修正：C_BC = 2πG·ρb·h²
-      Δg_corr = Δg + C_FA − C_BC（修正後的相對重力差值）
-  */
-  const G = 6.674e-11;
-  const g0 = 9.80665;
-  const R = 6.371e6;
-
-  const form = document.getElementById('calcForm');
-  const inDelta = document.getElementById('inDelta');
-  const inDh = document.getElementById('inDh');
-  const inRho = document.getElementById('inRho');
-  const outFreeAir = document.getElementById('outFreeAir');
-  const outBouguer = document.getElementById('outBouguer');
-  const outCorr = document.getElementById('outCorr');
-  const outRho = document.getElementById('outRho');
-
-  function runCalc(){
-    const dh = parseFloat(inDh.value) || 0;
-    const rho = parseFloat(inRho.value) || 0;
-    const meas = (parseFloat(inDelta.value) || 0) * 1e-5; // mGal → m/s²
-    const C_FA = (2 * g0 / R) * dh;                       // Free-Air 修正（m/s²）
-    const C_BC = 2 * Math.PI * G * rho * Math.pow(dh, 2); // Bouguer 修正（m/s²）
-    const corr = meas + C_FA - C_BC;                    // 修正後 Δg（m/s²）
-    outFreeAir.textContent = (C_FA * 1e5).toFixed(3);
-    outBouguer.textContent = (C_BC * 1e5).toFixed(3);
-    outCorr.textContent = (corr * 1e5).toFixed(3);
-    outRho.textContent = dh > 0 ? (corr / (2 * Math.PI * G * Math.pow(dh, 2))).toFixed(0) + ' kg/m³' : '—';
-  }
-
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    runCalc();
-  });
-  form.addEventListener('input', runCalc);
-  runCalc();
-</script>
 </body>
 </html>
